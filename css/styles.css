@@ -90,23 +90,35 @@ body::after {
 }
 
 .site-header {
-    height: 85px;
+    height: 58px;
     border-bottom: 1px solid #a4175c;
 }
 
 .site-footer {
-    padding: 18px 0 22px;
+    padding: 14px 0 16px;
     border-top: 1px solid var(--line);
     color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: 11.5px;
+    line-height: 1.55;
 }
 
 .site-footer p { margin: 0; }
 
-.site-footer .legal {
-    max-width: 75ch;
-    font-size: 12px;
+/* Short credit on the left, the required notices on the right; stacked on narrow screens. */
+.footer-inner {
+    display: flex;
+    gap: 48px;
+}
+
+.legal-main {
+    flex: 0 0 auto;
+    max-width: 42ch;
+    color: var(--text);
+}
+
+.legal-notice {
+    flex: 1 1 auto;
+    max-width: 120ch;
 }
 
 .search-status .external-link .icon {
@@ -127,8 +139,9 @@ body::after {
 .site-footer a:hover,
 .search-status a:hover { text-decoration-color: var(--brand); }
 
+/* Header and footer content lines up with the edges of the center box. */
 .site-width {
-    width: 810px;
+    width: 1400px;
     max-width: calc(100% - 48px);
     margin: 0 auto;
 }
@@ -138,15 +151,15 @@ body::after {
     align-items: center;
     gap: 3px;
     font-weight: 900;
-    font-size: 23pt;
+    font-size: 22px;
     letter-spacing: -.045em;
 }
 
 .logo-icon {
     display: block;
-    width: 26px;
-    height: 26px;
-    margin-right: 4px;
+    width: 20px;
+    height: 20px;
+    margin-right: 3px;
 }
 
 .logo-text { color: #f5f5f5; }
@@ -160,10 +173,10 @@ body::after {
 .logo-version {
     margin-left: 3px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 500;
     letter-spacing: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
 }
 
 /* Workspace */
@@ -180,21 +193,25 @@ main {
 }
 
 .workspace {
-    /* Everything in the card column scales from --card-w (500px on large screens). */
-    --card-w: 500px;
-    --col-gap: 65px;
+    /* The box keeps its size (--box-min-h); the card column scales from --card-w and the
+       controls column is --controls-w wide. Both are centered in the box. */
+    --card-w: 420px;
+    --controls-w: 456px;
+    --col-gap: 80px;
+    --box-min-h: 860px;
     position: relative;
     width: 1400px;
     max-width: 100%;
-    min-height: calc(var(--card-w) * 1.38 + 170px);
+    min-height: var(--box-min-h);
     padding: 45px 45px 35px 40px;
     border-radius: 17px;
     background: rgba(0, 3, 8, .7);
     box-shadow: 0 18px 60px rgba(0, 0, 0, .35);
     display: grid;
-    grid-template-columns: calc(var(--card-w) * 1.46) minmax(0, 500px);
+    grid-template-columns: calc(var(--card-w) * 1.46) minmax(0, var(--controls-w));
     gap: var(--col-gap);
-    justify-content: start;
+    justify-content: center;
+    align-content: center;
 }
 
 .workspace::before {
@@ -202,7 +219,7 @@ main {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 50%;
+    left: calc(50% + (var(--card-w) * 1.46 - var(--controls-w)) / 2);
     z-index: 0;
     width: 1px;
     background: linear-gradient(to bottom, transparent, rgba(164, 23, 92, .6) 50%, transparent);
@@ -319,7 +336,7 @@ main {
 
 .sleeve-caption {
     width: var(--card-w);
-    margin: 14px 0 0 25px;
+    margin: 12px 0 0 25px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -328,7 +345,7 @@ main {
 }
 
 .sleeve-name {
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 600;
     letter-spacing: -.01em;
     line-height: 1.2;
@@ -336,7 +353,7 @@ main {
 
 .sleeve-model {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 /* Controls */
@@ -350,7 +367,7 @@ main {
 
 .search-form {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 84px auto;
+    grid-template-columns: minmax(0, 1fr) 72px auto;
     gap: 8px;
     align-items: end;
 }
@@ -364,19 +381,19 @@ main {
 
 .field label {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
 }
 
 .field input {
     width: 100%;
-    height: 44px;
-    padding: 0 12px;
+    height: 38px;
+    padding: 0 10px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     outline: none;
     background: var(--surface);
-    font-size: 16px;
+    font-size: 14px;
 }
 
 .field input::placeholder { color: #6b7090; }
@@ -401,22 +418,22 @@ main {
 /* Lucide icons sit inline with their label and take its color. */
 .icon {
     flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
 }
 
 .search-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 20px;
+    gap: 6px;
+    height: 38px;
+    padding: 0 14px;
     border: 0;
     border-radius: var(--radius);
     background: var(--brand);
     color: #fff;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -442,7 +459,7 @@ main {
     margin: 0;
     overflow: hidden;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
     line-height: 20px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -459,7 +476,7 @@ main {
     border: 0;
     background: none;
     color: var(--text);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     cursor: pointer;
 }
@@ -479,18 +496,18 @@ main {
 
 .brand-tabs {
     display: flex;
-    gap: 22px;
-    margin-top: 8px;
+    gap: 20px;
+    margin-top: 6px;
     border-bottom: 1px solid var(--line);
 }
 
 .brand-tabs button {
     position: relative;
-    padding: 0 0 10px;
+    padding: 0 0 8px;
     border: 0;
     background: none;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -513,9 +530,9 @@ main {
 .model-toggle {
     display: grid;
     grid-template-columns: repeat(var(--model-columns, 4), minmax(0, 1fr));
-    gap: 4px;
-    margin-top: 12px;
-    padding: 4px;
+    gap: 3px;
+    margin-top: 10px;
+    padding: 3px;
     border: 1px solid var(--line);
     border-radius: 9px;
     background: var(--surface);
@@ -526,12 +543,12 @@ main {
 .model-toggle[data-count="3"] { --model-columns: 3; }
 
 .model-toggle button {
-    height: 36px;
+    height: 30px;
     border: 0;
     border-radius: var(--radius);
     background: transparent;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
@@ -546,9 +563,9 @@ main {
 }
 
 .model-toggle .count {
-    margin-left: 4px;
+    margin-left: 3px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     font-variant-numeric: tabular-nums;
 }
 
@@ -558,19 +575,19 @@ main {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin: 16px 0 8px;
+    margin: 14px 0 6px;
 }
 
 .color-grid-head h2 {
     margin: 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
 }
 
 .color-grid-hint {
     color: #6b7090;
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .color-grid {
@@ -585,20 +602,20 @@ main {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-content: start;
-    gap: 6px;
+    gap: 5px;
 }
 
 .color-tile {
     min-width: 0;
-    height: 44px;
-    padding: 0 10px 0 7px;
+    height: 36px;
+    padding: 0 8px 0 6px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
     text-align: left;
     cursor: pointer;
@@ -615,18 +632,22 @@ main {
     background: var(--surface-raised);
 }
 
+/* Long names wrap to a second line rather than being cut off. */
 .color-tile .color-name {
+    display: -webkit-box;
     min-width: 0;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.15;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
 }
 
 /* A tiny sleeve with the same plastic texture as the big one; Dual Matte shows its inner color inside. */
 .color-chip {
     position: relative;
-    flex: 0 0 20px;
-    height: 28px;
+    flex: 0 0 16px;
+    height: 23px;
     border-radius: 3px;
     background:
         var(--plastic-texture),
@@ -635,7 +656,7 @@ main {
 
 .color-chip.is-sparkle {
     background:
-        var(--sparkle-flecks) 0 0 / 70px 70px,
+        var(--sparkle-flecks) 0 0 / 56px 56px,
         var(--plastic-texture),
         var(--chip-color);
 }
@@ -645,7 +666,7 @@ main {
 .color-chip.is-dual::after {
     content: "";
     position: absolute;
-    inset: 4px 4px 5px;
+    inset: 3px 3px 4px;
     border-radius: 1.5px;
     background: var(--chip-inner-color);
     box-shadow: 0 0 0 1px rgba(0, 0, 0, .25);
@@ -664,19 +685,20 @@ main {
 /* Mid-size screens: shrink the card column so both columns still fit side by side. */
 @media (max-width: 1400px) {
     .workspace {
-        --card-w: 420px;
-        --col-gap: 50px;
+        --card-w: 360px;
+        --controls-w: 410px;
+        --col-gap: 56px;
+        --box-min-h: 750px;
     }
 
-    .workspace::before {
-        left: calc(40px + var(--card-w) * 1.46 + var(--col-gap) / 2);
-    }
 }
 
 @media (max-width: 1150px) {
     .workspace {
-        --card-w: 340px;
+        --card-w: 300px;
+        --controls-w: 400px;
         --col-gap: 40px;
+        --box-min-h: 640px;
     }
 
     .color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -689,8 +711,15 @@ main {
 @media (max-width: 1000px) {
     main { padding-top: 45px; }
 
+    .footer-inner {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .legal-main { max-width: none; }
+
     .workspace {
-        --card-w: 300px;
+        --card-w: 280px;
         grid-template-columns: 1fr;
         gap: 34px;
         width: 520px;
@@ -703,9 +732,12 @@ main {
 
     .card-sleeve { margin: 0 auto; }
 
-    .sleeve-caption { margin: 14px auto 0; }
+    .sleeve-caption { margin: 12px auto 0; }
 
     .controls { height: auto; }
+
+    /* 16px stops iPhones zooming in when a field is tapped. */
+    .field input { font-size: 16px; }
 
     .color-grid {
         flex: 0 0 auto;
@@ -717,9 +749,9 @@ main {
 }
 
 @media (max-width: 430px) {
-    .site-header { height: 78px; }
+    .site-header { height: 52px; }
 
-    .site-width { max-width: calc(100% - 30px); }
+    .site-width { max-width: calc(100% - 24px); }
 
     main { padding: 25px 12px; }
 
