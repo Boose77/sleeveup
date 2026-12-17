@@ -90,7 +90,7 @@ body::after {
 }
 
 .site-header {
-    height: 58px;
+    height: 66px;
     border-bottom: 1px solid #a4175c;
 }
 
@@ -151,15 +151,15 @@ body::after {
     align-items: center;
     gap: 3px;
     font-weight: 900;
-    font-size: 22px;
+    font-size: 28px;
     letter-spacing: -.045em;
 }
 
 .logo-icon {
     display: block;
-    width: 20px;
-    height: 20px;
-    margin-right: 3px;
+    width: 25px;
+    height: 25px;
+    margin-right: 4px;
 }
 
 .logo-text { color: #f5f5f5; }
@@ -173,10 +173,10 @@ body::after {
 .logo-version {
     margin-left: 3px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
 }
 
 /* Workspace */
@@ -203,15 +203,15 @@ main {
     width: 1400px;
     max-width: 100%;
     min-height: var(--box-min-h);
-    padding: 45px 45px 35px 40px;
-    border-radius: 17px;
+    padding: 40px 45px 40px 40px;
+    border-radius: 6px;
     background: rgba(0, 3, 8, .7);
     box-shadow: 0 18px 60px rgba(0, 0, 0, .35);
     display: grid;
     grid-template-columns: calc(var(--card-w) * 1.46) minmax(0, var(--controls-w));
     gap: var(--col-gap);
     justify-content: center;
-    align-content: center;
+    align-content: start;
 }
 
 .workspace::before {
@@ -344,6 +344,26 @@ main {
     text-align: center;
 }
 
+a.sleeve-caption {
+    color: inherit;
+    text-decoration: none;
+}
+
+.sleeve-caption .icon {
+    width: 12px;
+    height: 12px;
+    margin-left: 3px;
+    vertical-align: -1px;
+}
+
+.sleeve-caption:hover .sleeve-name {
+    text-decoration: underline;
+    text-decoration-color: var(--brand);
+    text-underline-offset: 4px;
+}
+
+.sleeve-caption:hover .sleeve-model { color: var(--text); }
+
 .sleeve-name {
     font-size: 18px;
     font-weight: 600;
@@ -358,9 +378,10 @@ main {
 
 /* Controls */
 
+/* The controls fill the box's height so the color grid shows as many colors as fit. */
 .controls {
     min-width: 0;
-    height: calc(var(--card-w) * 1.38);
+    height: calc(var(--box-min-h) - 80px);
     display: flex;
     flex-direction: column;
 }
@@ -749,7 +770,7 @@ main {
 }
 
 @media (max-width: 430px) {
-    .site-header { height: 52px; }
+    .site-header { height: 58px; }
 
     .site-width { max-width: calc(100% - 24px); }
 
@@ -757,7 +778,7 @@ main {
 
     .workspace {
         padding: 22px 16px 25px;
-        border-radius: 12px;
+        border-radius: 6px;
     }
 
     .search-form { grid-template-columns: minmax(0, 1fr) 72px; }

@@ -16,6 +16,7 @@ const elements = {
     cardImage: document.getElementById('card-image'),
     cardSleeve: document.querySelector('.card-sleeve'),
     backSleeve: document.querySelector('.back-sleeve'),
+    sleeveLink: document.getElementById('sleeve-link'),
     sleeveName: document.getElementById('sleeve-name'),
     sleeveModel: document.getElementById('sleeve-model'),
     brandTabs: document.getElementById('brand-tabs'),
@@ -51,17 +52,21 @@ function getLuminance(hexColor) {
     return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
-// The preview and the caption under it: sleeve color, then brand and model.
+// The preview and the caption under it: sleeve color, then brand and model, linking to the
+// sleeve's page on the maker's site (or the model's range page if the sleeve has none).
 function showSleeve(sleeve) {
-    const { cardSleeve, backSleeve, sleeveName, sleeveModel } = elements;
+    const { cardSleeve, backSleeve, sleeveLink, sleeveName, sleeveModel } = elements;
     cardSleeve.style.setProperty('--sleeve-color', sleeve.color);
     cardSleeve.style.setProperty('--sleeve-inner-color', sleeve.inner || sleeve.color);
     backSleeve.style.setProperty('--sleeve-color', sleeve.color);
     const isSparkle = sleeve.finish === 'sparkle';
     cardSleeve.classList.toggle('is-sparkle', isSparkle);
     backSleeve.classList.toggle('is-sparkle', isSparkle);
+    const modelName = `${currentBrand().name} ${currentModel().name}`;
     sleeveName.textContent = sleeve.name;
-    sleeveModel.textContent = `${currentBrand().name} ${currentModel().name}`;
+    sleeveModel.textContent = modelName;
+    sleeveLink.href = sleeve.url || currentModel().url;
+    sleeveLink.setAttribute('aria-label', `${sleeve.name}, ${modelName}: view on ${currentBrand().name}'s site (opens in a new tab)`);
 }
 
 function selectColorTile(tile, { focus = false } = {}) {
