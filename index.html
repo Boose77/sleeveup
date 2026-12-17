@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SleeveUp!</title>
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;900&display=swap');
 
     :root {
         --bg: #080d1f;
@@ -15,6 +15,7 @@
         --text: #f4f4f4;
         --muted: #b8b8b8;
         --accent: #ffcc24;
+        --back-sleeve-mask: url("data:image/png;base64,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");
     }
 
     * { box-sizing: border-box; }
@@ -145,19 +146,20 @@
     }
 
     .workspace {
+        /* Everything in the card column scales from --card-w (500px on large screens). */
+        --card-w: 500px;
+        --col-gap: 65px;
         position: relative;
         width: 1400px;
         max-width: 100%;
-        height: 860px;
-        max-height: calc(100vh - 220px);
-        min-height: 555px;
+        min-height: calc(var(--card-w) * 1.38 + 170px);
         padding: 45px 45px 35px 40px;
         border-radius: 17px;
         background: rgba(0, 3, 8, .7);
         box-shadow: 0 18px 60px rgba(0,0,0,.35);
         display: grid;
-        grid-template-columns: 730px 500px;
-        gap: 65px;
+        grid-template-columns: calc(var(--card-w) * 1.46) minmax(0, 500px);
+        gap: var(--col-gap);
         justify-content: start;
     }
 
@@ -185,8 +187,8 @@
 
     .back-sleeve {
         position: absolute;
-        top: 45px;
-        left: 525px;
+        top: calc(var(--card-w) * .09);
+        left: calc(25px + var(--card-w));
         z-index: 0;
         pointer-events: none;
     }
@@ -195,6 +197,8 @@
         display: block;
         position: relative;
         z-index: 0;
+        width: calc(var(--card-w) * .246);
+        height: auto;
     }
 
     .back-sleeve::after {
@@ -207,14 +211,15 @@
             repeating-linear-gradient(-45deg, var(--sleeve-line-color, rgba(255, 255, 255, .05)) 0 1px, transparent 1px 6px),
             var(--sleeve-overlay, #ffd72b);
         opacity: 1;
-        -webkit-mask: url("back_sleeve.png") center / 100% 100% no-repeat;
-        mask: url("back_sleeve.png") center / 100% 100% no-repeat;
+        /* Same shape as back_sleeve.png, inlined so the mask also works when index.html is opened from disk. */
+        -webkit-mask: var(--back-sleeve-mask) center / 100% 100% no-repeat;
+        mask: var(--back-sleeve-mask) center / 100% 100% no-repeat;
     }
 
     .card-wrap {
         position: relative;
         z-index: 1;
-        width: 500px;
+        width: var(--card-w);
         aspect-ratio: 500 / 690;
         max-width: 100%;
         margin: 0 0 0 25px;
@@ -243,7 +248,7 @@
     }
 
     .caption {
-        width: 500px;
+        width: var(--card-w);
         margin: 9px 0 0 25px;
         text-align: center;
         font-family: Roboto, sans-serif;
@@ -255,7 +260,7 @@
 
     .controls {
         min-width: 0;
-        height: 690px;
+        height: calc(var(--card-w) * 1.38);
         display: flex;
         flex-direction: column;
         position: relative;
@@ -333,6 +338,23 @@
 
     .search-button:hover {
         background: #ffe16a;
+    }
+
+    .search-button:disabled {
+        opacity: .6;
+        cursor: progress;
+    }
+
+    .search-status {
+        min-height: 16px;
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 16px;
+    }
+
+    .search-status.is-error {
+        color: #ff6b8f;
     }
 
     .clear-card {
@@ -445,31 +467,61 @@
         border-image: linear-gradient(to bottom, #a4175c, #6d0f3d) 1;
     }
 
-    @media (max-width: 800px) {
+    .clear-card:focus-visible,
+    .search-button:focus-visible,
+    .controls input:focus-visible,
+    .controls .sleeve-select:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    /* Mid-size screens: shrink the card column so both columns still fit side by side. */
+    @media (max-width: 1400px) {
+        .workspace {
+            --card-w: 420px;
+            --col-gap: 50px;
+        }
+
+        .workspace::before {
+            left: calc(40px + var(--card-w) * 1.46 + var(--col-gap) / 2);
+        }
+    }
+
+    @media (max-width: 1150px) {
+        .workspace {
+            --card-w: 340px;
+            --col-gap: 40px;
+        }
+    }
+
+    @media (max-width: 1000px) {
         main {
             padding-top: 45px;
         }
 
         .workspace {
+            --card-w: 300px;
             grid-template-columns: 1fr;
             gap: 38px;
             width: 520px;
-            height: auto;
-            max-height: none;
+            min-height: 0;
             padding: 30px;
         }
 
+        .workspace::before {
+            display: none;
+        }
+
         .card-wrap {
-            width: 300px;
             margin: 0 auto;
+        }
+
+        .caption {
+            margin: 9px auto 0;
         }
 
         .back-sleeve {
             display: none;
-        }
-
-        .card {
-            width: 100%;
         }
 
         .controls {
@@ -500,8 +552,6 @@
         }
 
         .caption {
-            width: 300px;
-            margin: 9px auto 0;
             font-size: 15px;
         }
 
@@ -512,7 +562,7 @@
 <body>
 <header>
     <div class="header-inner">
-        <div class="logo" aria-label="SleeveUp">
+        <div class="logo">
             <img class="header-logo" src="header_logo.png" alt="">
             <span>SLEEVE<em>UP</em></span>
             <small class="version">v1.0</small>
@@ -524,7 +574,7 @@
     <section class="workspace">
         <div class="card-column">
             <div class="card-wrap">
-                <div class="card" id="card">
+                <div class="card">
                     <img class="card-image" id="card-image" src="default_card.png" alt="Default card">
                 </div>
             </div>
@@ -532,7 +582,7 @@
                 <img src="back_sleeve.png" alt="">
             </div>
 
-            <div class="caption" id="caption">Yellow</div>
+            <div class="caption" id="caption">Magenta</div>
         </div>
 
         <div class="controls">
@@ -543,10 +593,11 @@
             </div>
             <div class="search-row">
                 <button id="clear-card" class="clear-card" type="button" aria-label="Clear loaded card">X</button>
-                <input id="search" type="search" placeholder="Search for new card..." autocomplete="off">
-                <input id="set-search" class="set-search" type="text" placeholder="SET" maxlength="3" pattern="[A-Za-z]{3}" aria-label="Three-letter card set code" autocomplete="off">
+                <input id="search" type="search" placeholder="Search for new card..." aria-label="Card name" autocomplete="off">
+                <input id="set-search" class="set-search" type="text" placeholder="SET" maxlength="6" aria-label="Set code (optional), for example MH3" autocomplete="off" spellcheck="false">
                 <button id="search-button" class="search-button" type="button">Search</button>
             </div>
+            <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
 
             <select class="sleeve-select" id="sleeve-select" aria-label="Choose a Dragon Shield collection">
                 <option value="matte" selected>Dragon Shield Matte</option>
@@ -630,7 +681,6 @@
     const setSearch = document.getElementById('set-search');
     const searchButton = document.getElementById('search-button');
     const clearCardButton = document.getElementById('clear-card');
-    const card = document.getElementById('card');
     const cardImage = document.getElementById('card-image');
     const cardWrap = document.querySelector('.card-wrap');
     const backSleeve = document.querySelector('.back-sleeve');
@@ -638,6 +688,7 @@
     const sleeveSelect = document.getElementById('sleeve-select');
     const sleeveOptionsContainer = document.getElementById('sleeve-options');
     const sleeveOptionsTemplate = document.getElementById('sleeve-options-template');
+    const searchStatus = document.getElementById('search-status');
     const dualInnerColors = {
         'pomegranate-gold': '#b08a0a',
         'cobalt-silver': '#c0c7c6'
@@ -704,24 +755,45 @@
         applySleeveOption(selectedOption);
     }
 
+    let setFilledFromResult = false;
+    let searchController;
+
+    function setStatus(message = '', isError = false) {
+        searchStatus.textContent = message;
+        searchStatus.classList.toggle('is-error', isError);
+    }
+
     searchButton.addEventListener('click', searchForCard);
 
     clearCardButton.addEventListener('click', () => {
+        searchController?.abort();
         cardImage.src = 'default_card.png';
         cardImage.alt = 'Default card';
-        card.hidden = false;
-        caption.textContent = selectedSleeveOption.textContent;
+        search.value = '';
+        setSearch.value = '';
+        setFilledFromResult = false;
+        setStatus();
+        search.focus();
     });
 
-    search.addEventListener('keydown', event => {
+    [search, setSearch].forEach(field => field.addEventListener('keydown', event => {
         if (event.key === 'Enter') {
             event.preventDefault();
             searchForCard();
         }
+    }));
+
+    // A set code filled in from the last result shouldn't restrict the next search.
+    search.addEventListener('input', () => {
+        if (setFilledFromResult) {
+            setSearch.value = '';
+            setFilledFromResult = false;
+        }
     });
 
     setSearch.addEventListener('input', () => {
-        setSearch.value = setSearch.value.replace(/[^a-z]/gi, '').slice(0, 3).toUpperCase();
+        setSearch.value = setSearch.value.replace(/[^a-z0-9]/gi, '').slice(0, 6).toUpperCase();
+        setFilledFromResult = false;
     });
 
     sleeveSelect.addEventListener('change', renderSleeveOptions);
@@ -729,24 +801,54 @@
     function searchForCard() {
         const cardName = search.value.trim();
         const setCode = setSearch.value.trim().toLowerCase();
-        if (cardName) loadCard(cardName, setCode);
+        if (!cardName) {
+            setStatus('Type a card name to search.', true);
+            search.focus();
+            return;
+        }
+        loadCard(cardName, setCode);
+    }
+
+    function getCardImage(data) {
+        const uris = data.image_uris || data.card_faces?.find(face => face.image_uris)?.image_uris;
+        return uris?.large || uris?.normal || '';
     }
 
     async function loadCard(cardName, setCode = '') {
-        caption.textContent = selectedSleeveOption.textContent;
+        searchController?.abort();
+        const controller = new AbortController();
+        searchController = controller;
+        setStatus('Searching…');
+        searchButton.disabled = true;
+
         try {
             const setParameter = setCode ? `&set=${encodeURIComponent(setCode)}` : '';
-            const response = await fetch(`https://api.scryfall.com/cards/named?fuzzy=${encodeURIComponent(cardName)}${setParameter}`);
-            if (!response.ok) throw new Error('Card not found');
-            const data = await response.json();
-            if (!data.image_uris?.normal) throw new Error('No card image available');
-            cardImage.src = data.image_uris.normal;
+            const response = await fetch(
+                `https://api.scryfall.com/cards/named?fuzzy=${encodeURIComponent(cardName)}${setParameter}`,
+                { signal: controller.signal, headers: { Accept: 'application/json' } }
+            );
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                const notFound = response.status === 404;
+                throw new Error(notFound
+                    ? (setCode ? `No card matching "${cardName}" in set ${setCode.toUpperCase()}.` : `No card matching "${cardName}".`)
+                    : (data.details || 'Scryfall returned an error. Try again in a moment.'));
+            }
+            const imageUrl = getCardImage(data);
+            if (!imageUrl) throw new Error(`Scryfall has no image for ${data.name}.`);
+
+            cardImage.src = imageUrl;
             cardImage.alt = data.name;
             setSearch.value = data.set.toUpperCase();
-            card.hidden = false;
-            caption.textContent = selectedSleeveOption.textContent;
+            setFilledFromResult = true;
+            setStatus();
         } catch (error) {
-            caption.textContent = selectedSleeveOption.textContent;
+            if (error.name === 'AbortError') return;
+            setStatus(error instanceof TypeError
+                ? 'Couldn\'t reach Scryfall. Check your connection and try again.'
+                : error.message, true);
+        } finally {
+            if (searchController === controller) searchButton.disabled = false;
         }
     }
 
