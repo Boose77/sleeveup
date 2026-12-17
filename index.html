@@ -48,7 +48,7 @@
 
             <div class="sleeve-caption">
                 <span class="sleeve-name" id="sleeve-name">Magenta</span>
-                <span class="sleeve-range" id="sleeve-range">Dragon Shield Matte</span>
+                <span class="sleeve-model" id="sleeve-model">Dragon Shield Matte</span>
             </div>
         </div>
 
@@ -64,20 +64,25 @@
                     <input id="set-code" type="text" placeholder="Any" maxlength="6" spellcheck="false" aria-describedby="set-code-hint">
                     <span class="visually-hidden" id="set-code-hint">Optional set code, for example MH3</span>
                 </div>
-                <button class="search-button" id="search-button" type="submit">Search</button>
+                <button class="search-button" id="search-button" type="submit">
+                    <!-- Lucide "search" icon (lucide.dev, ISC license) -->
+                    <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+                    Search
+                </button>
             </form>
 
             <div class="status-row">
                 <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
-                <button class="text-button" id="reset-card" type="button" hidden>Reset card</button>
+                <button class="text-button" id="reset-card" type="button" hidden>
+                    <!-- Lucide "rotate-ccw" icon (lucide.dev, ISC license) -->
+                    <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Reset card
+                </button>
             </div>
 
-            <div class="range-toggle" id="range-toggle" role="radiogroup" aria-label="Sleeve range">
-                <button type="button" role="radio" data-range="matte" aria-checked="true">Matte <span class="count"></span></button>
-                <button type="button" role="radio" data-range="dual" aria-checked="false" tabindex="-1">Dual Matte <span class="count"></span></button>
-                <button type="button" role="radio" data-range="classic" aria-checked="false" tabindex="-1">Classic <span class="count"></span></button>
-                <button type="button" role="radio" data-range="katana" aria-checked="false" tabindex="-1">Katana <span class="count"></span></button>
-            </div>
+            <!-- Sleeves are grouped by brand, then model. Both rows are built from js/sleeves.js. -->
+            <div class="brand-tabs" id="brand-tabs" role="radiogroup" aria-label="Sleeve brand"></div>
+            <div class="model-toggle" id="model-toggle" role="radiogroup" aria-label="Sleeve model"></div>
 
             <div class="color-grid-head">
                 <h2 id="color-grid-heading">Color</h2>
@@ -90,13 +95,12 @@
 
 <footer class="site-footer">
     <div class="site-width">
-        <p class="credit">Made in VSCode by Boose and Zevgor. © 2026</p>
         <p class="legal">
-            Card images and data from <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>.
+            © 2026 SleeveUp. Card data and images from <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>.
             SleeveUp is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards.
             Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
-            Dragon Shield is a trademark of Arcane Tinmen. Ultimate Guard and Katana are trademarks of Ultimate Guard.
-            SleeveUp isn't affiliated with Scryfall, Arcane Tinmen or Ultimate Guard. Sleeve colors are approximate.
+            Dragon Shield, Ultimate Guard and Katana are trademarks of their respective owners; SleeveUp isn't affiliated with them or Scryfall.
+            Sleeve colors are approximate.
         </p>
     </div>
 </footer>

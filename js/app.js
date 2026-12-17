@@ -1,7 +1,10 @@
-// SleeveUp: preview a Magic card in different Dragon Shield sleeve colors.
-// Needs js/sleeves.js (SLEEVE_RANGES) and js/scryfall.js (Scryfall) loaded first.
+// SleeveUp: preview a Magic card in different sleeve colors.
+// Needs js/sleeves.js (SLEEVE_BRANDS) and js/scryfall.js (Scryfall) loaded first.
 
 const DEFAULT_CARD = { imageUrl: 'images/default-card.png', name: 'Command Tower' };
+
+// Lucide "external-link" icon (lucide.dev, ISC license), used after "View on Scryfall".
+const EXTERNAL_LINK_ICON = '<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
 
 const elements = {
     searchForm: document.getElementById('search-form'),
@@ -14,21 +17,29 @@ const elements = {
     cardSleeve: document.querySelector('.card-sleeve'),
     backSleeve: document.querySelector('.back-sleeve'),
     sleeveName: document.getElementById('sleeve-name'),
-    sleeveRange: document.getElementById('sleeve-range'),
-    rangeToggle: document.getElementById('range-toggle'),
+    sleeveModel: document.getElementById('sleeve-model'),
+    brandTabs: document.getElementById('brand-tabs'),
+    modelToggle: document.getElementById('model-toggle'),
     colorGrid: document.getElementById('color-grid')
 };
-const rangeButtons = Array.from(elements.rangeToggle.querySelectorAll('[role="radio"]'));
 
+const firstBrandId = Object.keys(SLEEVE_BRANDS)[0];
 const state = {
-    rangeId: 'matte',
-    // The last color picked in each range, so switching ranges and back keeps your choice.
-    selectedSleeveIds: Object.fromEntries(
-        Object.entries(SLEEVE_RANGES).map(([rangeId, range]) => [rangeId, range.defaultId])
+    brandId: firstBrandId,
+    // The last model picked in each brand, and the last color picked in each model,
+    // so switching away and back keeps your choice.
+    modelIds: Object.fromEntries(
+        Object.entries(SLEEVE_BRANDS).map(([brandId, brand]) => [brandId, Object.keys(brand.models)[0]])
     ),
+    sleeveIds: {},
     setCodeFromLastResult: false,
     searchController: null
 };
+
+const currentBrand = () => SLEEVE_BRANDS[state.brandId];
+const currentModelId = () => state.modelIds[state.brandId];
+const currentModel = () => currentBrand().models[currentModelId()];
+const modelKey = () => `${state.brandId}/${currentModelId()}`;
 
 /* ---------- Sleeve colors ---------- */
 
@@ -40,8 +51,9 @@ function getLuminance(hexColor) {
     return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
+// The preview and the caption under it: sleeve color, then brand and model.
 function showSleeve(sleeve) {
-    const { cardSleeve, backSleeve, sleeveName, sleeveRange } = elements;
+    const { cardSleeve, backSleeve, sleeveName, sleeveModel } = elements;
     cardSleeve.style.setProperty('--sleeve-color', sleeve.color);
     cardSleeve.style.setProperty('--sleeve-inner-color', sleeve.inner || sleeve.color);
     backSleeve.style.setProperty('--sleeve-color', sleeve.color);
@@ -49,7 +61,7 @@ function showSleeve(sleeve) {
     cardSleeve.classList.toggle('is-sparkle', isSparkle);
     backSleeve.classList.toggle('is-sparkle', isSparkle);
     sleeveName.textContent = sleeve.name;
-    sleeveRange.textContent = SLEEVE_RANGES[state.rangeId].name;
+    sleeveModel.textContent = `${currentBrand().name} ${currentModel().name}`;
 }
 
 function selectColorTile(tile, { focus = false } = {}) {
@@ -61,7 +73,7 @@ function selectColorTile(tile, { focus = false } = {}) {
     tile.tabIndex = 0;
     if (focus) tile.focus();
     tile.scrollIntoView({ block: 'nearest' });
-    state.selectedSleeveIds[state.rangeId] = tile.sleeve.id;
+    state.sleeveIds[modelKey()] = tile.sleeve.id;
     showSleeve(tile.sleeve);
 }
 
@@ -96,10 +108,11 @@ function createColorTile(sleeve, isSelected) {
 }
 
 function renderColorGrid() {
-    const { sleeves } = SLEEVE_RANGES[state.rangeId];
-    const selected = sleeves.find(sleeve => sleeve.id === state.selectedSleeveIds[state.rangeId]) || sleeves[0];
-    state.selectedSleeveIds[state.rangeId] = selected.id;
-    elements.colorGrid.replaceChildren(...sleeves.map(sleeve => createColorTile(sleeve, sleeve === selected)));
+    const model = currentModel();
+    const selectedId = state.sleeveIds[modelKey()] || model.defaultId;
+    const selected = model.sleeves.find(sleeve => sleeve.id === selectedId) || model.sleeves[0];
+    state.sleeveIds[modelKey()] = selected.id;
+    elements.colorGrid.replaceChildren(...model.sleeves.map(sleeve => createColorTile(sleeve, sleeve === selected)));
     showSleeve(selected);
 }
 
@@ -119,33 +132,69 @@ elements.colorGrid.addEventListener('keydown', event => {
     selectColorTile(tiles[nextIndex], { focus: true });
 });
 
-/* ---------- Matte / Dual Matte ---------- */
+/* ---------- Brand and model ---------- */
 
-function selectRange(rangeId, { focus = false } = {}) {
-    state.rangeId = rangeId;
-    rangeButtons.forEach(button => {
-        const isSelected = button.dataset.range === rangeId;
-        button.setAttribute('aria-checked', String(isSelected));
-        button.tabIndex = isSelected ? 0 : -1;
-        if (isSelected && focus) button.focus();
+// A row of radio buttons (brand tabs or model toggle). Arrow keys move between options, wrapping at the ends.
+function renderOptionGroup(container, options, selectedId, onSelect) {
+    const buttons = options.map(({ id, label, count }) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('role', 'radio');
+        button.setAttribute('aria-checked', String(id === selectedId));
+        button.tabIndex = id === selectedId ? 0 : -1;
+        button.dataset.id = id;
+        button.textContent = label;
+        if (count !== undefined) {
+            const countLabel = document.createElement('span');
+            countLabel.className = 'count';
+            countLabel.textContent = count;
+            button.append(' ', countLabel);
+        }
+        button.addEventListener('click', () => onSelect(id));
+        return button;
     });
+    container.dataset.count = buttons.length;
+    container.replaceChildren(...buttons);
+    container.onkeydown = event => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const index = buttons.findIndex(button => button.getAttribute('aria-checked') === 'true');
+        const next = buttons[(index + step + buttons.length) % buttons.length];
+        onSelect(next.dataset.id, { focus: true });
+    };
+}
+
+function focusSelected(container) {
+    container.querySelector('[aria-checked="true"]')?.focus();
+}
+
+function selectModel(modelId, { focus = false } = {}) {
+    state.modelIds[state.brandId] = modelId;
+    renderModelToggle();
+    if (focus) focusSelected(elements.modelToggle);
     renderColorGrid();
 }
 
-rangeButtons.forEach(button => {
-    button.querySelector('.count').textContent = SLEEVE_RANGES[button.dataset.range].sleeves.length;
-    button.addEventListener('click', () => selectRange(button.dataset.range));
-});
+function renderModelToggle() {
+    const options = Object.entries(currentBrand().models)
+        .map(([id, model]) => ({ id, label: model.name, count: model.sleeves.length }));
+    renderOptionGroup(elements.modelToggle, options, currentModelId(), selectModel);
+    elements.modelToggle.setAttribute('aria-label', `${currentBrand().name} models`);
+}
 
-// Arrow keys move between ranges, wrapping at either end.
-elements.rangeToggle.addEventListener('keydown', event => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    const index = rangeButtons.findIndex(button => button.dataset.range === state.rangeId);
-    const next = rangeButtons[(index + step + rangeButtons.length) % rangeButtons.length];
-    selectRange(next.dataset.range, { focus: true });
-});
+function selectBrand(brandId, { focus = false } = {}) {
+    state.brandId = brandId;
+    renderBrandTabs();
+    if (focus) focusSelected(elements.brandTabs);
+    renderModelToggle();
+    renderColorGrid();
+}
+
+function renderBrandTabs() {
+    const options = Object.entries(SLEEVE_BRANDS).map(([id, brand]) => ({ id, label: brand.name }));
+    renderOptionGroup(elements.brandTabs, options, state.brandId, selectBrand);
+}
 
 /* ---------- Card search ---------- */
 
@@ -156,9 +205,11 @@ function showStatus(message = '', { isError = false, link } = {}) {
     if (link) {
         const anchor = document.createElement('a');
         anchor.href = link.href;
-        anchor.textContent = link.text;
         anchor.target = '_blank';
         anchor.rel = 'noopener';
+        anchor.className = 'external-link';
+        anchor.textContent = link.text;
+        anchor.insertAdjacentHTML('beforeend', EXTERNAL_LINK_ICON);
         searchStatus.append(' ', anchor);
     }
 }
@@ -231,4 +282,4 @@ elements.resetCardButton.addEventListener('click', () => {
     elements.cardNameInput.focus();
 });
 
-renderColorGrid();
+selectBrand(state.brandId);
