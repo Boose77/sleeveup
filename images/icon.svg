@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <clipPath id="su-peek"><rect x="17.1" y="0" width="7" height="24"/></clipPath>
+  </defs>
+  <!-- Back sleeve: a card-sized shape tilted behind the card; only the part to its right shows -->
+  <g clip-path="url(#su-peek)">
+    <rect x="1" y="1" width="15" height="22" rx="1.75" fill="#da1e7a"
+          transform="translate(1.2 0.4) rotate(15 8.5 23)"/>
+  </g>
+  <!-- Card -->
+  <rect x="1" y="1" width="15" height="22" rx="1.75" fill="#f5f5f5"/>
+</svg>

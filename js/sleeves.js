@@ -1,0 +1,71 @@
+// Dragon Shield sleeve colors shown in the picker.
+// `color` is the sleeve color; Dual Matte sleeves also have an `inner` color.
+// To add a color, add a line to the right range, where it should appear in the grid.
+
+const SLEEVE_RANGES = {
+    matte: {
+        name: 'Dragon Shield Matte',
+        defaultId: 'magenta',
+        sleeves: [
+            { id: 'black', name: 'Black', color: '#0b0d0d' },
+            { id: 'black-non-glare', name: 'Black (Non-Glare)', color: '#111313' },
+            { id: 'jet', name: 'Jet', color: '#1a1b1c' },
+            { id: 'silver', name: 'Silver', color: '#bfc2c2' },
+            { id: 'white', name: 'White', color: '#fffef8' },
+            { id: 'ivory', name: 'Ivory', color: '#fff4cf' },
+            { id: 'yellow', name: 'Yellow', color: '#ffd72b' },
+            { id: 'amber', name: 'Amber', color: '#ffb12b' },
+            { id: 'orange', name: 'Orange', color: '#ff8f12' },
+            { id: 'copper', name: 'Copper', color: '#a95c22' },
+            { id: 'red', name: 'Red', color: '#b9251f' },
+            { id: 'blood-red', name: 'Blood Red', color: '#8d2331' },
+            { id: 'ruby', name: 'Ruby', color: '#d32935' },
+            { id: 'crimson', name: 'Crimson', color: '#d92734' },
+            { id: 'pink', name: 'Pink', color: '#f4a4b8' },
+            { id: 'pink-diamond', name: 'Pink Diamond', color: '#ef4b90' },
+            { id: 'magenta', name: 'Magenta', color: '#bd0070' },
+            { id: 'amethyst', name: 'Amethyst', color: '#70518d' },
+            { id: 'purple', name: 'Purple', color: '#5d35a2' },
+            { id: 'night-blue', name: 'Night Blue', color: '#3c3d78' },
+            { id: 'midnight-blue', name: 'Midnight Blue', color: '#12375c' },
+            { id: 'blue', name: 'Blue', color: '#1e59a1' },
+            { id: 'sapphire', name: 'Sapphire', color: '#009ce4' },
+            { id: 'mint', name: 'Mint', color: '#53c6b3' },
+            { id: 'turquoise', name: 'Turquoise', color: '#1aa9c6' },
+            { id: 'aurora', name: 'Aurora', color: '#21ba97' },
+            { id: 'petrol', name: 'Petrol', color: '#147d7b' },
+            { id: 'forest-green', name: 'Forest Green', color: '#51713d' },
+            { id: 'green', name: 'Green', color: '#098c43' },
+            { id: 'emerald', name: 'Emerald', color: '#159b55' },
+            { id: 'apple-green', name: 'Apple Green', color: '#09b83e' },
+            { id: 'gold', name: 'Gold', color: '#b08a0a' },
+            { id: 'clear', name: 'Clear', color: '#f1f1ec' },
+        ]
+    },
+    dual: {
+        name: 'Dragon Shield Dual Matte',
+        defaultId: 'justice',
+        sleeves: [
+            { id: 'justice', name: 'Justice', color: '#c5c9c8', inner: '#0b0d0d' },
+            { id: 'snow', name: 'Snow', color: '#f5f5ef', inner: '#0b0d0d' },
+            { id: 'valor', name: 'Valor', color: '#fff4c9', inner: '#0b0d0d' },
+            { id: 'lightning', name: 'Lightning', color: '#fff200', inner: '#0b0d0d' },
+            { id: 'ember', name: 'Ember', color: '#f24b17', inner: '#0b0d0d' },
+            { id: 'fury', name: 'Fury', color: '#e90046', inner: '#0b0d0d' },
+            { id: 'peach', name: 'Peach', color: '#f58485', inner: '#0b0d0d' },
+            { id: 'wraith', name: 'Wraith', color: '#9b3f86', inner: '#0b0d0d' },
+            { id: 'pomegranate-gold', name: 'Pomegranate & Gold', color: '#9c3a57', inner: '#b08a0a' },
+            { id: 'orchid', name: 'Orchid', color: '#d6c7e4', inner: '#0b0d0d' },
+            { id: 'soul', name: 'Soul', color: '#55486f', inner: '#0b0d0d' },
+            { id: 'wisdom', name: 'Wisdom', color: '#1d71b4', inner: '#0b0d0d' },
+            { id: 'cobalt-silver', name: 'Cobalt & Silver', color: '#1c79a3', inner: '#c0c7c6' },
+            { id: 'lagoon', name: 'Lagoon', color: '#6b9cc3', inner: '#0b0d0d' },
+            { id: 'eucalyptus', name: 'Eucalyptus', color: '#c0e4d3', inner: '#0b0d0d' },
+            { id: 'glacier', name: 'Glacier', color: '#1caab9', inner: '#0b0d0d' },
+            { id: 'power', name: 'Power', color: '#135c58', inner: '#0b0d0d' },
+            { id: 'might', name: 'Might', color: '#1d7f48', inner: '#0b0d0d' },
+            { id: 'truth', name: 'Truth', color: '#a99f89', inner: '#0b0d0d' },
+            { id: 'crypt', name: 'Crypt', color: '#9c9c98', inner: '#0b0d0d' },
+        ]
+    }
+};
