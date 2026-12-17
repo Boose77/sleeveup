@@ -45,6 +45,9 @@ function showSleeve(sleeve) {
     cardSleeve.style.setProperty('--sleeve-color', sleeve.color);
     cardSleeve.style.setProperty('--sleeve-inner-color', sleeve.inner || sleeve.color);
     backSleeve.style.setProperty('--sleeve-color', sleeve.color);
+    const isSparkle = sleeve.finish === 'sparkle';
+    cardSleeve.classList.toggle('is-sparkle', isSparkle);
+    backSleeve.classList.toggle('is-sparkle', isSparkle);
     sleeveName.textContent = sleeve.name;
     sleeveRange.textContent = SLEEVE_RANGES[state.rangeId].name;
 }
@@ -81,6 +84,7 @@ function createColorTile(sleeve, isSelected) {
     }
     // Very dark chips get a faint outline so they don't disappear into the dark tile.
     if (getLuminance(sleeve.color) < 0.02) chip.classList.add('is-dark');
+    if (sleeve.finish === 'sparkle') chip.classList.add('is-sparkle');
 
     const name = document.createElement('span');
     name.className = 'color-name';
@@ -133,10 +137,14 @@ rangeButtons.forEach(button => {
     button.addEventListener('click', () => selectRange(button.dataset.range));
 });
 
+// Arrow keys move between ranges, wrapping at either end.
 elements.rangeToggle.addEventListener('keydown', event => {
-    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!step) return;
     event.preventDefault();
-    selectRange(state.rangeId === 'matte' ? 'dual' : 'matte', { focus: true });
+    const index = rangeButtons.findIndex(button => button.dataset.range === state.rangeId);
+    const next = rangeButtons[(index + step + rangeButtons.length) % rangeButtons.length];
+    selectRange(next.dataset.range, { focus: true });
 });
 
 /* ---------- Card search ---------- */
